@@ -28,9 +28,9 @@ export default function HomePage() {
   const [hero, setHero] = useState(0);
   useEffect(() => {
     try {
-      const previous = Number(sessionStorage.getItem('soho-hero') ?? '-1');
+      const previous = Number(localStorage.getItem('soho-hero') ?? '-1');
       const next = (previous + 1) % 4;
-      sessionStorage.setItem('soho-hero', String(next));
+      localStorage.setItem('soho-hero', String(next));
       setHero(next);
     } catch { setHero(0); }
   }, []);
@@ -76,24 +76,28 @@ export default function HomePage() {
 
   return (
     <main className="bg-[#f8f4ee]">
-      <section className="relative isolate min-h-[calc(100vh-68px)] overflow-hidden bg-neutral-950 text-white">
-        <Image key={hero} src={['1568901346375-23c9450c58cd','1550547660-d9450f859349','1561758033-d89a9ad46330','1550317138-10000687a72b'].map(id => 'https://images.unsplash.com/photo-'+id+'?q=85&w=3840&auto=format&fit=crop')[hero]} alt="Fotografía gastronómica ilustrativa" fill priority sizes="100vw" className={'soho-hero-zoom object-cover transition-opacity duration-700 '+(hero===2?'opacity-45':'opacity-65')} onError={(e)=>{e.currentTarget.style.opacity='0';}} />
-        <div className={'absolute inset-0 -z-0 '+['bg-gradient-to-t from-black via-black/50 to-black/20','bg-gradient-to-r from-black/90 via-black/55 to-transparent','bg-gradient-to-br from-[#036b71]/90 via-black/55 to-black/30','bg-gradient-to-l from-black/90 via-black/55 to-transparent'][hero]} />
-        <div className={'relative mx-auto flex min-h-[calc(100vh-68px)] max-w-7xl flex-col px-5 py-16 md:px-12 '+['justify-end items-center text-center','justify-center items-start','justify-center items-center text-center','justify-center items-end'][hero]}>
-          <div className={'w-full max-w-3xl '+(hero===2?'rounded-[2rem] border border-white/20 bg-black/35 p-6 backdrop-blur-md md:p-12':'')}>
-            <h1 className="text-5xl font-black leading-[0.95] tracking-tight drop-shadow-xl md:text-7xl">{['Hoy toca SOHO.','Hamburguesas y mucho más.','Tu próximo antojo.','Disfruta SOHO a tu manera.'][hero]}</h1>
-            <div className={'mt-8 flex flex-wrap gap-3 '+(hero===0||hero===2?'justify-center':'')}>
-              <Link href="/menu" className="soho-shimmer rounded-2xl bg-white px-7 py-4 font-black text-neutral-950 shadow-xl transition hover:-translate-y-1 hover:scale-[1.03]">Pedir para recoger</Link>
-              <a href={siteConfig.cayluUrl} target="_blank" rel="noreferrer" className="rounded-2xl bg-[#049ca5] px-7 py-4 font-black text-white shadow-xl transition hover:-translate-y-1 hover:scale-[1.03]">Pedir a domicilio con Caylu</a>
-            </div>
-            <div className="mt-6 grid gap-2 text-left sm:grid-cols-2">
-              <details className="group rounded-xl border border-white/25 bg-black/60 p-4 backdrop-blur"><summary className="cursor-pointer font-bold">Horarios y disponibilidad</summary><p className="mt-3 text-sm leading-6">{businessHoursLabelFromSettings(settings)} Puedes hacer el pedido antes de que abra la cocina; la recogida se programa automáticamente para la primera hora disponible.</p></details>
-              <details className="group rounded-xl border border-white/25 bg-black/60 p-4 backdrop-blur"><summary className="cursor-pointer font-bold">Recogida · {fastestLabel}</summary><p className="mt-3 text-sm leading-6">Consulta la carta, prepara tu pedido y sigue el estado en tiempo real. Completa el pago y el pedido entra directamente en SOHO. La primera recogida estimada es sobre las {fastestLabel}. También puedes seleccionar otra hora disponible de cocina.</p></details>
-              <details className="rounded-xl border border-white/25 bg-black/60 p-4 backdrop-blur"><summary className="cursor-pointer font-bold">Reparto a domicilio</summary><p className="mt-3 text-sm leading-6">Para domicilio, accede directamente al perfil de SOHO en Caylu, el canal de delivery que usa el establecimiento.</p></details>
-              <details className="rounded-xl border border-white/25 bg-black/60 p-4 backdrop-blur"><summary className="cursor-pointer font-bold">Ubicación y pago</summary><p className="mt-3 text-sm leading-6">Recogida en Calle A Mariña, 3, Cambados. Pago online seguro con tarjeta.</p></details>
+      <section className="relative isolate overflow-hidden bg-[#101817] text-white">
+        <div className={'mx-auto grid max-w-[1920px] min-h-[min(720px,calc(100svh-68px))] lg:grid-cols-2 '+(hero===3?'lg:grid-cols-[1.15fr_1fr]':'')}>
+          <div className={'relative min-h-[260px] overflow-hidden sm:min-h-[380px] lg:min-h-full '+(hero===1||hero===3?'lg:order-2':'')}>
+            <Image key={hero} src={['1568901346375-23c9450c58cd','1550547660-d9450f859349','1561758033-d89a9ad46330','1550317138-10000687a72b'].map(id => 'https://images.unsplash.com/photo-'+id+'?q=85&w=3840&auto=format&fit=crop')[hero]} alt="Fotografía gastronómica ilustrativa" fill priority sizes="(max-width: 1023px) 100vw, 55vw" className="object-cover object-center transition-transform duration-700 hover:scale-[1.035]" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
+          </div>
+          <div className={'flex flex-col justify-center px-6 py-9 sm:px-12 sm:py-14 lg:px-[clamp(2rem,4vw,5rem)] '+(hero===2?'bg-[#075e61]':hero===3?'bg-[#172b2a]':'bg-[#101817]')}>
+            <div className="mx-auto w-full max-w-xl">
+              <h1 className="text-[clamp(2.4rem,4.2vw,5rem)] font-black leading-[1.02] tracking-tight">{['Hoy toca SOHO.','Hamburguesas y mucho más.','Tu próximo antojo.','Disfruta SOHO a tu manera.'][hero]}</h1>
+              <p className="mt-4 text-sm font-medium leading-relaxed text-white/75 sm:text-base">Elige cómo disfrutar de tu pedido.</p>
+              <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                <Link href="/menu" className="soho-shimmer flex min-h-14 items-center justify-center rounded-xl bg-white px-4 py-4 text-center text-sm font-black text-neutral-950 transition hover:-translate-y-0.5">Pedir para recoger</Link>
+                <a href={siteConfig.cayluUrl} target="_blank" rel="noreferrer" className="flex min-h-14 items-center justify-center rounded-xl bg-[#049ca5] px-4 py-4 text-center text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-[#037f86]">Domicilio con Caylu</a>
+              </div>
+              <div className="mt-7 divide-y divide-white/15 border-y border-white/15 text-left">
+                <details className="py-3"><summary className="cursor-pointer text-sm font-semibold">Horarios y disponibilidad</summary><p className="mt-3 text-sm leading-6 text-white/80">{businessHoursLabelFromSettings(settings)} Puedes hacer el pedido antes de que abra la cocina; la recogida se programa automáticamente para la primera hora disponible.</p></details>
+                <details className="py-3"><summary className="cursor-pointer text-sm font-semibold">Recogida · {fastestLabel}</summary><p className="mt-3 text-sm leading-6 text-white/80">Consulta la carta, prepara tu pedido y sigue el estado en tiempo real. Completa el pago y el pedido entra directamente en SOHO. La primera recogida estimada es sobre las {fastestLabel}. También puedes seleccionar otra hora disponible de cocina.</p></details>
+                <details className="py-3"><summary className="cursor-pointer text-sm font-semibold">Reparto a domicilio</summary><p className="mt-3 text-sm leading-6 text-white/80">Para domicilio, accede directamente al perfil de SOHO en Caylu, el canal de delivery que usa el establecimiento.</p></details>
+                <details className="py-3"><summary className="cursor-pointer text-sm font-semibold">Ubicación y pago</summary><p className="mt-3 text-sm leading-6 text-white/80">Recogida en Calle A Mariña, 3, Cambados. Pago online seguro con tarjeta.</p></details>
+              </div>
             </div>
           </div>
-          <div className="mt-8 flex gap-3" aria-label="Cambiar diseño de portada">{[0,1,2,3].map(i=><button key={i} type="button" aria-label={'Diseño '+(i+1)} aria-pressed={hero===i} onClick={()=>setHero(i)} className={'h-3 rounded-full transition-all hover:bg-white '+(hero===i?'w-10 bg-[#049ca5]':'w-3 bg-white/50')} />)}</div>
         </div>
       </section>
 
